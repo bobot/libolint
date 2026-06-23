@@ -1,9 +1,11 @@
 (lang dune 3.20)
 
 (generate_opam_files true)
+(using menhir 3.0)
 
 (package
  (name libolint)
+ (depends (menhir :tests))
 )
 
 (package

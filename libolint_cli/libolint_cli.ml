@@ -33,7 +33,7 @@ let execute populate_env input output in_place check =
   in
 
   (* 2. Let the developer's visitor parse the file and populate the environment *)
-  let env = Libolint.create () in
+  let env = Libolint.create ~input_path:source_path in
   let ic_ast = open_in source_path in
   (try
      populate_env env ic_ast;
@@ -48,7 +48,7 @@ let execute populate_env input output in_place check =
 
   if check then begin
     let path_out = Filename.temp_file "Libolint_out" ".src" in
-    Libolint.process_file env ~input_path:source_path ~output_path:path_out;
+    Libolint.process_file env ~output_path:path_out;
 
     let original = read_file_to_string source_path in
     let formatted = read_file_to_string path_out in
@@ -75,20 +75,18 @@ let execute populate_env input output in_place check =
         exit 1
     | Some path ->
         let path_out = Filename.temp_file "Libolint_out" ".src" in
-        Libolint.process_file env ~input_path:source_path ~output_path:path_out;
+        Libolint.process_file env ~output_path:path_out;
         Sys.rename path_out path;
         exit 0
     end
   else
     begin match output with
     | Some out_path ->
-        Libolint.process_file env ~input_path:source_path ~output_path:out_path;
+        Libolint.process_file env ~output_path:out_path;
         cleanup ();
         exit 0
     | None ->
-        let ic = open_in source_path in
-        Libolint.process_channels env ~ic ~oc:stdout;
-        close_in ic;
+        Libolint.process_channels env ~oc:stdout;
         cleanup ();
         exit 0
     end

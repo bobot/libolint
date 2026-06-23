@@ -1,0 +1,62 @@
+;; ------------------------------------------------------------------------------
+;; The following declarations are used to test this demo.
+
+(rule
+ (target calc.out)
+  (action (run ../common/lintprint.exe %{dep:calc.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc.exp calc.out)))
+  
+;; --------------------------
+(rule
+ (target calc1.out)
+  (action (run ../common/lintprint.exe %{dep:calc1.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc1.exp calc1.out)))
+
+;; --------------------------
+(rule
+ (target calc2.out)
+  (action (run ../common/lintprint.exe %{dep:calc2.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc2.exp calc2.out)))
+  
+;; --------------------------
+(rule
+ (target calc3.out)
+  (action (run ../common/lintprint.exe %{dep:calc3.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc3.exp calc3.out)))
+  
+;; --------------------------
+(rule
+ (target calc4.out)
+  (action (run ../common/lintprint.exe %{dep:calc4.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc4.exp calc4.out)))
+  
+  ;; --------------------------
+(rule
+ (target calc5.out)
+  (action (run ../common/lintprint.exe %{dep:calc5.in} %{target})))
+
+(rule
+ (alias runtest)
+ (action
+  (diff calc5.exp calc5.out)))
+ 

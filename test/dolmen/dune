@@ -1,0 +1,8 @@
+
+(executable
+ (libraries base dolmen libolint)
+ (name smtlib))
+
+(cram (deps %{exe:./smtlib.exe})
+ (enabled_if %{lib-available:dolmen})
+)

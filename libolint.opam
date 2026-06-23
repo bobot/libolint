@@ -2,6 +2,7 @@
 opam-version: "2.0"
 depends: [
   "dune" {>= "3.20"}
+  "menhir" {tests}
   "odoc" {with-doc}
 ]
 build: [

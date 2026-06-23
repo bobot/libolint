@@ -1,0 +1,10 @@
+(menhir
+ (modules parser)
+ (flags -la 2 -lc 2 -O 2 --comment --dump-resolved))
+
+(ocamllex
+ (modules lexer))
+
+(executable
+ (libraries str libolint)
+ (name lintprint))
