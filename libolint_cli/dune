@@ -1,0 +1,4 @@
+(library
+ (name libolint_cli)
+ (public_name libolint_cli)
+ (libraries libolint cmdliner))

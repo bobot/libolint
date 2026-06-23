@@ -1,3 +1,12 @@
 (lang dune 3.20)
 
-(name modern-ocaml)
+(generate_opam_files true)
+
+(package
+ (name libolint)
+)
+
+(package
+ (name libolint_cli)
+ (depends (cmdliner (>= "2.1.0")))
+)
