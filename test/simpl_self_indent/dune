@@ -3,60 +3,98 @@
 
 (rule
  (target calc.out)
-  (action (run ../common/lintprint.exe %{dep:calc.in} %{target})))
+ (action (run ../common/lintprint.exe %{dep:calc.in} --output %{target}))
+)
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc.out}))
+)
 
 (rule
  (alias runtest)
  (action
-  (diff calc.exp calc.out)))
+  (diff calc.exp calc.out))
+ (package libolint_cli))
   
 ;; --------------------------
 (rule
  (target calc1.out)
-  (action (run ../common/lintprint.exe %{dep:calc1.in} %{target})))
+  (action (run ../common/lintprint.exe %{dep:calc1.in} --output %{target})))
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc1.out}))
+)
 
 (rule
  (alias runtest)
  (action
-  (diff calc1.exp calc1.out)))
+  (diff calc1.exp calc1.out))
+ (package libolint_cli))
 
 ;; --------------------------
 (rule
  (target calc2.out)
-  (action (run ../common/lintprint.exe %{dep:calc2.in} %{target})))
+  (action (run ../common/lintprint.exe %{dep:calc2.in} --output %{target})))
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc2.out}))
+)
+
 
 (rule
  (alias runtest)
  (action
-  (diff calc2.exp calc2.out)))
+  (diff calc2.exp calc2.out))
+   (package libolint_cli))
   
 ;; --------------------------
 (rule
  (target calc3.out)
-  (action (run ../common/lintprint.exe %{dep:calc3.in} %{target})))
+  (action (run ../common/lintprint.exe %{dep:calc3.in} --output %{target})))
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc3.out}))
+)
 
 (rule
  (alias runtest)
  (action
-  (diff calc3.exp calc3.out)))
+  (diff calc3.exp calc3.out))
+   (package libolint_cli))
   
 ;; --------------------------
 (rule
  (target calc4.out)
-  (action (run ../common/lintprint.exe %{dep:calc4.in} %{target})))
+  (action (run ../common/lintprint.exe %{dep:calc4.in} --output %{target})))
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc4.out}))
+)
 
 (rule
  (alias runtest)
  (action
-  (diff calc4.exp calc4.out)))
+  (diff calc4.exp calc4.out))
+   (package libolint_cli))
   
   ;; --------------------------
 (rule
  (target calc5.out)
-  (action (run ../common/lintprint.exe %{dep:calc5.in} %{target})))
+  (action (run ../common/lintprint.exe %{dep:calc5.in} --output %{target})))
+
+(rule
+ (alias runtest)
+ (action (run ../common/lintprint.exe --check %{dep:calc5.out}))
+)
 
 (rule
  (alias runtest)
  (action
-  (diff calc5.exp calc5.out)))
+  (diff calc5.exp calc5.out))
+   (package libolint_cli))
  

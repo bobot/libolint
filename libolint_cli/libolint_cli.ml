@@ -62,7 +62,6 @@ let execute populate_env input output in_place check =
       exit 1
     end
     else begin
-      Printf.printf "Formatting check passed.\n%!";
       exit 0
     end
   end

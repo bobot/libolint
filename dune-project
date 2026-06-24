@@ -10,5 +10,7 @@
 
 (package
  (name libolint_cli)
- (depends (cmdliner (>= "2.1.0")))
+ (depends 
+ (libolint (= ":version"))
+ (cmdliner (>= "2.1.0")))
 )

@@ -14,20 +14,9 @@ let rec record ~depth t indent (e : Ast.expr) =
   | Par e -> record ~depth:(depth + 1) t (indent + 1) e
   | _ -> ()
 
-let do_linting ~input ~output =
-  let in_chan1 = open_in input in
-  try
-    let lex1 = Lexing.from_channel in_chan1 in
-    let ast = Parser.prog Lexer.read lex1 in
-    let t = Libolint.create ~input_path:input in
-    record ~depth:0 t 0 ast;
-    Libolint.process_file t ~output_path:output
-  with Lexer.SyntaxError msg ->
-    Printf.fprintf stdout "%s%!" msg;
-    close_in in_chan1
-
 let () =
-  let sysArg = Sys.argv in
-  if Array.length sysArg > 2 then
-    do_linting ~input:sysArg.(1) ~output:sysArg.(2)
-  else do_linting ~input:sysArg.(1) ~output:sysArg.(1)
+  Libolint_cli.run ~name:"lintprint" ~version:"0.0"
+    ~doc:"Linter for a mini-arithmetic" (fun t cin ->
+      let lex1 = Lexing.from_channel cin in
+      let ast = Parser.prog Lexer.read lex1 in
+      record ~depth:0 t 0 ast)

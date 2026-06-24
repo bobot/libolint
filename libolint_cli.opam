@@ -2,6 +2,7 @@
 opam-version: "2.0"
 depends: [
   "dune" {>= "3.20"}
+  "libolint" {= ":version"}
   "cmdliner" {>= "2.1.0"}
   "odoc" {with-doc}
 ]

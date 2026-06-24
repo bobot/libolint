@@ -6,5 +6,6 @@
  (modules lexer))
 
 (executable
- (libraries str libolint)
- (name lintprint))
+ (libraries str libolint libolint_cli)
+ (name lintprint)
+)
