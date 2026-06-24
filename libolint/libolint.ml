@@ -3,10 +3,16 @@ type rule =
   | Align_to of { anchor_line : int; anchor_col : int; offset : int }
   | Preserve
 
+type priority =
+  | Start  (** At the start the outer rule as the priority *)
+  | Middle
+      (** Otherwise it just gives a default if no other inner ast is present *)
+
 type t = {
   lines : string array;
   first_cols : int array;
-  rules : (int, int * rule) Hashtbl.t; (* Maps line -> (depth, rule) *)
+  rules : (int, priority * int * rule) Hashtbl.t;
+      (* Maps line -> (depth, rule) *)
 }
 (** The library state now holds the source code context! *)
 
@@ -42,21 +48,25 @@ let create ~input_path =
       close_in_noerr ic;
       raise e
 
-let add_rule t ~depth ~rule line =
-  match Hashtbl.find_opt t.rules line with
-  | None -> Hashtbl.replace t.rules line (depth, rule)
-  | Some (existing_depth, _) ->
-      (* Pure priority: deepest AST node wins! *)
-      if depth > existing_depth then Hashtbl.replace t.rules line (depth, rule)
+let add_rule t ~depth ~rule ~priority line =
+  let update =
+    match (priority, Hashtbl.find_opt t.rules line) with
+    | _, None -> true
+    | Middle, Some (Middle, existing_depth, _) -> depth > existing_depth
+    | Start, Some (Start, existing_depth, _) -> depth < existing_depth
+    | Middle, Some (Start, _, _) -> false (* Should we check the depth? *)
+    | Start, Some (Middle, _, _) -> true
+  in
+  if update then Hashtbl.replace t.rules line (priority, depth, rule)
 
 let set_span t ~start_line ~start_col ~end_line ~depth rule =
   if start_col <= t.first_cols.(start_line - 1) then
     (* Does this AST node own the left edge of this line? *)
-    add_rule t ~depth ~rule start_line;
+    add_rule t ~depth ~rule ~priority:Start start_line;
 
   for line = start_line + 1 to end_line do
     (* If it spans into subsequent lines, it naturally wraps around the left edge *)
-    add_rule t ~depth ~rule line
+    add_rule t ~depth ~rule ~priority:Middle line
   done
 
 (** Standard block indentation *)
@@ -101,11 +111,12 @@ let process_channels (t : t) ~oc =
     in
 
     match Hashtbl.find_opt t.rules line_num with
-    | None | Some (_, Preserve) ->
+    | None | Some (_, _, Preserve) ->
         (* Preserve exactly the original spaces *)
         final_indents.(line_num) <- original_leading_spaces
-    | Some (_, Absolute indent) -> final_indents.(line_num) <- indent
-    | Some (_, Align_to { anchor_line; anchor_col = original_col; offset }) ->
+    | Some (_, _, Absolute indent) -> final_indents.(line_num) <- indent
+    | Some (_, _, Align_to { anchor_line; anchor_col = original_col; offset })
+      ->
         (* Calculate how much the anchor's line was shifted by the formatter *)
         let anchor_original_spaces =
           let text = lines.(anchor_line - 1) in
