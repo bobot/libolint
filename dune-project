@@ -15,5 +15,6 @@
  (name libolint_cli)
  (depends 
  (libolint (= :version))
+ fileutils
  (cmdliner (>= "2.1.0")))
 )

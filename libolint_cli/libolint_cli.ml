@@ -75,7 +75,7 @@ let execute populate_env input output in_place check =
     | Some path ->
         let path_out = Filename.temp_file "Libolint_out" ".src" in
         Libolint.process_file env ~output_path:path_out;
-        Sys.rename path_out path;
+        FileUtil.mv path_out path;
         exit 0
     end
   else

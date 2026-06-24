@@ -5,4 +5,5 @@
 
 (cram (deps %{exe:./smtlib.exe})
  (enabled_if %{lib-available:dolmen})
+ (package libolint)
 )

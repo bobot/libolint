@@ -4,6 +4,7 @@ version: "0.1"
 depends: [
   "dune" {>= "3.20"}
   "libolint" {= version}
+  "fileutils"
   "cmdliner" {>= "2.1.0"}
   "odoc" {with-doc}
 ]
