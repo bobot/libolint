@@ -3,6 +3,9 @@
 (generate_opam_files true)
 (using menhir 3.0)
 
+(name libolint)
+(version 0.1)
+
 (package
  (name libolint)
  (depends (menhir :tests))
@@ -11,6 +14,6 @@
 (package
  (name libolint_cli)
  (depends 
- (libolint (= ":version"))
+ (libolint (= :version))
  (cmdliner (>= "2.1.0")))
 )
